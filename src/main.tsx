@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { CrashScreen } from './ui/CrashScreen'
+import { installBoardcutApi } from './ai/boardcutApi'
 
 // Offline and installable: the built app saves itself on the device. Not in the
 // dev server, where files change all the time; a failure (private windows) is
@@ -13,6 +14,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   if (document.readyState === 'complete') register()
   else window.addEventListener('load', register)
 }
+
+// For AI agents driving the page in a browser (see public/ai/skill.md).
+installBoardcutApi()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

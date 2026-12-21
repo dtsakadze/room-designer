@@ -2600,3 +2600,106 @@ button kbd {
     display: none;
   }
 }
+
+.ai-button {
+  flex-shrink: 0;
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+
+.ai-dialog {
+  overflow-y: auto;
+}
+
+.ai-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-step h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ai-step p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.ai-prompt {
+  margin: 0;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f5f7fa;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.ai-paste {
+  padding: 8px 10px;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.ai-messages {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+/* The view switch as a dropdown, when the row of buttons would run into the edit buttons. */
+.view-menu {
+  position: relative;
+}
+
+.view-switcher .view-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 104px;
+  background: #eef3fd;
+  color: var(--accent);
+}
+
+.view-menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -4px;
+  right: -4px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: 0 6px 24px rgba(29, 36, 48, 0.12);
+}
+
+.view-menu-list button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 13px;
+  text-align: left;
+  color: var(--text);
+}
+
+.view-menu-list button:hover {
+  background: var(--bg);
+}
+
+.view-menu-list button[aria-checked='true'] {
+  background: #eef3fd;
+  color: var(--accent);
+}

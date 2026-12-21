@@ -17,6 +17,7 @@ import { SettingsDialog, type SettingsPage } from './SettingsDialog'
 import { hasModifier } from './shortcuts'
 import { ICON_PROPS } from './icons'
 import { DRIVE_LABELS, useDriveStore } from '../store/useDriveStore'
+import { AiDialog } from './AiDialog'
 
 // The everyday states are a word next to the app name; the problems get a
 // line of their own, since they need doing something about.
@@ -39,6 +40,7 @@ export function Sidebar() {
   const setPrintOpen = useLayoutStore((s) => s.setPrintOpen)
   /** The settings page open, or 'last' for wherever they were left. */
   const [settings, setSettings] = useState<SettingsPage | 'last' | null>(null)
+  const [aiOpen, setAiOpen] = useState(false)
 
   // ⌘P prints the drawings and cut list, rather than the browser printing the
   // screen. Unlike other shortcuts it works in text fields too, since there
@@ -113,6 +115,9 @@ export function Sidebar() {
       </header>
 
       <div className="sidebar-body">
+        <button type="button" className="add-button ai-button" onClick={() => setAiOpen(true)}>
+          Build with AI
+        </button>
         <CollapsibleSection
           id="room"
           title="Room"
@@ -142,6 +147,7 @@ export function Sidebar() {
 
       {showProjects && <ProjectsPanel onClose={() => setShowProjects(false)} />}
       {printOpen && <PrintDialog onClose={() => setPrintOpen(false)} />}
+      {aiOpen && <AiDialog onClose={() => setAiOpen(false)} />}
       {settings && (
         <SettingsDialog page={settings === 'last' ? undefined : settings} onClose={() => setSettings(null)} />
       )}
