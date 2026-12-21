@@ -4,6 +4,8 @@ What changed in each release, newest first. The app shows this file in its "What
 
 ## Unreleased
 
+## 1.16.0 — 2026-12-22
+
 - On a narrow window the Front / Left side / Right side / Top / Back / 3D buttons no longer overlap Undo, Redo, Copy and Paste: they turn into a dropdown when there isn't room.
 - Build with AI (top of the sidebar): copy a prompt into Claude or another AI, say what you want, and it designs the wardrobe for you. An AI that can use your browser (Claude with Claude in Chrome) builds it right in Boardcut; otherwise paste the design it gives you into the same dialog. Each design opens as a new project.
 
